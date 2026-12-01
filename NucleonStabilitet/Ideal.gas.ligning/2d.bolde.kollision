@@ -64,18 +64,30 @@ for i in range(N):
     ballsFig.append(ball)
 
 
-def update_collisions(ballList, ball):
-    for i, b in enumerate(ballList):
-        if b.x + 2*math.pi*b.r ==  ball.x + 2*math.pi*ball.r: # x-værdierne + radius sammenlignes
-            # Kollision
-        elif b.y + 2*math.pi*b.r == ball.x + 2*math.pi*ball.r: # y-værdierne + radius sammenlignes
-            # Kollision
-    
-    return()
+def update_collisions(ballListTemp, ball):
+    for i, b in enumerate(ballListTemp):
+        if b.x + b.r <= ball.x + ball.r >= b.x  - b.r: # x-værdierne + radius sammenlignes
+            # Kollision anden bold
+            b.vx = -b.vx
+            b.vy = -b.vy
+
+            # Kollission første bold
+            ball.vx = -ball.vx
+            ball.vy = -ball.vy
+        """
+        elif b.y + b.r == ball.x + ball.r: # y-værdierne + radius sammenlignes
+            # Kollision anden bold
+            b.vx = -b.vx
+            b.vy = -b.vy
+            
+            # Kollision første bold
+            ball.vx = -ball.vx
+            ball.vy = -ball.vy
+        """
+    return(ball)
 
 def update(frame):
     global ballList
-
     for i, b in enumerate(ballList):
 
         # integrationer
@@ -100,17 +112,17 @@ def update(frame):
             b.y  = 2*yMax - 2*b.r - b.y
             b.vy = -b.vy
 
-        # Kollisioner
-
-        xTemp = b.x
-        yTemp = b.y
-
-            
-        ballListTemp = ballList.pop(i)
-
-
-
         ballsFig[i].center = (b.x, b.y)
+
+    print("moving works")
+    
+    # Kollisioner
+    for i, b in enumerate(ballList):        
+        ballListTemp = ballList.copy()
+        ballListTemp.pop(i)
+        
+        b = update_collisions(ballListTemp, b)
+        ballList[i] = b
 
     return(ballsFig)
 

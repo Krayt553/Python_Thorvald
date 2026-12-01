@@ -1,0 +1,28 @@
+    
+#Np arrays append
+    np.append(ts, t)
+    np.append(av1s, av1)
+    np.append(av2s, av2)
+    np.append(vv1s, vv1)
+    np.append(vv2s, vv2)
+    np.append(theta1s, theta1)
+    np.append(theta2s, theta2)
+
+    ts.append(t)
+    av1s.append(av1)
+    av2s.append(av2)
+    vv1s.append(vv1)
+    vv2s.append(vv2)
+    theta1s.append(theta1)
+    theta2s.append(theta2)
+
+    plt.clf()
+    plt.axis([-2*L1,2*L1,-2*L2,2*L2])
+    plt.plot([position1[1], origin[1]], [position1[0], origin[0]], markersize=10) 
+    plt.plot([position2[1], position1[1]], [position2[0], position1[0]], color='b', marker='o', markersize=10) 
+    plt.pause(dt)
+
+    # arrays til animation
+    position1 = np.array([y1, x1])
+    position2 = np.array([y2, x2])
+    origin    = np.array([0, 0])
